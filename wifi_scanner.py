@@ -1,22 +1,12 @@
 #!/usr/bin/env python3
-"""
-WiFi Ağ Tarayıcı - SerpensCaudas
-Bilişim Sistemleri ve Teknolojileri -
-Yalnızca kendi ağınızda kullanın.
-"""
-
 import subprocess
 import platform
 import sys
 from datetime import datetime
-
-
 def baslik():
     print("=" * 60)
     print("     WiFi AĞ TARAYICI  |  SerpensCaudas")
     print("=" * 60)
-
-
 def sinyal_cubuk(rssi):
     """RSSI değerini görsel çubuğa çevir."""
     if rssi >= -50:
@@ -29,7 +19,6 @@ def sinyal_cubuk(rssi):
         return "██░░░░░░ Zayıf"
     else:
         return "░░░░░░░░ Çok Zayıf"
-
 
 def linux_tara():
     """Linux üzerinde nmcli ile WiFi tara."""
@@ -60,7 +49,6 @@ def linux_tara():
         return aglar
     except FileNotFoundError:
         pass
-
     try:
         # iwlist dene
         sonuc = subprocess.run(
@@ -94,8 +82,6 @@ def linux_tara():
     except Exception as e:
         print(f"[!] Hata: {e}")
         return []
-
-
 def windows_tara():
     """Windows üzerinde netsh ile WiFi tara."""
     try:
@@ -132,8 +118,6 @@ def windows_tara():
     except Exception as e:
         print(f"[!] Hata: {e}")
         return []
-
-
 def yazdir(aglar):
     if not aglar:
         print("\n[!] Hiç ağ bulunamadı. Root/admin yetkisi gerekebilir.")

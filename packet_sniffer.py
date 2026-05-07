@@ -1,27 +1,20 @@
 #!/usr/bin/env python3
 """
 Packet Sniffer - SerpensCaudas
-Bilişim Sistemleri ve Teknolojileri -
 Root/sudo yetkisi gerektirir. Yalnızca kendi ağınızda kullanın.
 """
-
 import socket
 import struct
 import textwrap
 import argparse
 import sys
 from datetime import datetime
-
-# Renk kodları
 YESIL  = "\033[92m"
 MAVI   = "\033[94m"
 SARI   = "\033[93m"
 KIRMIZI= "\033[91m"
 SIFIR  = "\033[0m"
 GRI    = "\033[90m"
-
-
-# ─── Protokol ayrıştırıcılar ───────────────────────────────
 
 def ethernet_coz(veri):
     """Ethernet başlığını çöz (14 byte)."""
@@ -150,7 +143,6 @@ def veri_yazdir(veri, girinti=2):
 def paket_yazdir(sayac, eth, ip=None, tasiyi=None, tur="?", filtre=None, verbose=False):
     zaman = datetime.now().strftime("%H:%M:%S.%f")[:-3]
 
-    # Filtre uygula
     if filtre:
         if filtre == "tcp"  and tur != "TCP":  return
         if filtre == "udp"  and tur != "UDP":  return
@@ -185,10 +177,6 @@ def paket_yazdir(sayac, eth, ip=None, tasiyi=None, tur="?", filtre=None, verbose
 
     if verbose and tasiyi:
         veri_yazdir(tasiyi.get("veri", b""))
-
-
-# ─── Ana sniffer döngüsü ───────────────────────────────────
-
 def yakala(arayuz=None, filtre=None, limit=0, verbose=False, pcap=None):
     print("=" * 55)
     print("   PACKET SNIFFER  |  SerpensCaudas")
@@ -254,10 +242,6 @@ def yakala(arayuz=None, filtre=None, limit=0, verbose=False, pcap=None):
         if pcap_f:
             pcap_f.close()
             print(f"[i] Log kaydedildi: {pcap}")
-
-
-# ─── CLI ───────────────────────────────────────────────────
-
 def main():
     parser = argparse.ArgumentParser(
         description="Packet Sniffer - SerpensCaudas"

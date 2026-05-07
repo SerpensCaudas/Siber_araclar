@@ -1,18 +1,14 @@
 #!/usr/bin/env python3
 """
 Port Scanner - SerpensCaudas
-Bilişim Sistemleri ve Teknolojileri -
 Yalnızca izinli sistemlerde kullanın.
 """
-
 import socket
 import threading
 import argparse
 from datetime import datetime
-
 MAX_THREAD = 200
 TIMEOUT    = 0.5
-
 SERVISLER = {
     21: "FTP", 22: "SSH", 23: "Telnet", 25: "SMTP",
     53: "DNS", 80: "HTTP", 110: "POP3", 143: "IMAP",
@@ -20,7 +16,6 @@ SERVISLER = {
     5432: "PostgreSQL", 6379: "Redis", 8080: "HTTP-Alt",
     8443: "HTTPS-Alt", 27017: "MongoDB",
 }
-
 acik_portlar = []
 kilit = threading.Lock()
 semaphore = threading.Semaphore(MAX_THREAD)
@@ -45,8 +40,6 @@ def banner_al(host, port):
         return banner[:60] if banner else None
     except:
         return None
-
-
 def port_tara(host, port, banner=False):
     with semaphore:
         s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
